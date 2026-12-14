@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ThermoSense IC · Monitoramento térmico</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/static/panel.css">
+  <script src="/static/panel.js" defer></script>
+</head>
+<body>
+  <header class="top">
+    <div class="shell brand">
+      <span class="mark" aria-hidden="true">TS</span>
+      <div><strong>ThermoSense IC</strong><small>Monitoramento térmico · V2</small></div>
+      <a href="/docs">Documentação da API</a>
+    </div>
+  </header>
+  <main class="shell">
+    <div class="heading">
+      <h1>Painel de temperatura</h1>
+      <p class="status" id="status" role="status">Conectando ao servidor…</p>
+    </div>
+    <div class="metrics">
+      <section class="card">
+        <h2>Última medição real</h2>
+        <p class="value real" id="real-value">—</p>
+        <p class="muted detail" id="real-time">Aguardando dados do sensor</p>
+      </section>
+      <section class="card">
+        <h2>Última simulação</h2>
+        <p class="value simulated" id="simulated-value">—</p>
+        <p class="muted detail" id="simulated-time">Nenhuma simulação registrada</p>
+      </section>
+      <section class="card">
+        <h2>Medições armazenadas</h2>
+        <p class="value" id="total">—</p>
+        <p class="muted detail" id="counts"></p>
+      </section>
+    </div>
+    <section class="card history">
+      <div class="heading">
+        <div><h2>Histórico térmico</h2><p class="muted detail">Até 120 registros por consulta · Horário de Brasília</p></div>
+        <label for="source">Origem
+          <select id="source">
+            <option value="all">Todas as origens</option>
+            <option value="real">Medições reais</option>
+            <option value="simulated">Simulações</option>
+          </select>
+        </label>
+      </div>
+      <div class="legend"><span class="real">● Real</span><span class="simulated">● Simulada</span></div>
+      <canvas id="chart" aria-label="Gráfico de temperatura em graus Celsius ao longo do tempo" role="img" hidden></canvas>
+      <p id="empty" class="empty">Carregando histórico…</p>
+      <div class="table-wrap" id="table-wrap" hidden>
+        <table>
+          <caption>Registros mais recentes primeiro</caption>
+          <thead><tr><th scope="col">Data e hora</th><th scope="col">Temperatura</th><th scope="col">Origem</th></tr></thead>
+          <tbody id="rows"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
