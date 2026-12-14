@@ -38,10 +38,10 @@ O campo `simulated: true` é reservado aos testes. Esses envios exigem a chave e
 
 ## Configuração no Render
 
-No [assistente de Blueprints do Render](https://dashboard.render.com/blueprint/new?repo=https%3A%2F%2Fgithub.com%2FIC-DO-JOJO%2FPainel-web), conecte o repositório e selecione a branch `main`. O arquivo `render.yaml` configura um serviço web Python, a verificação `/health` e o PostgreSQL na mesma região. Confira os recursos antes de aplicar.
+Na conta da Iniciação Científica, abra o [assistente de Blueprints do Render](https://dashboard.render.com/blueprint/new?repo=https%3A%2F%2Fgithub.com%2FIC-DO-JOJO%2FPainel-web), conecte o repositório e selecione a branch `main`. O arquivo `render.yaml` configura um serviço web Python com a verificação `/health`.
 
-O Render gera `DEVICE_API_KEY` no serviço e preenche `DATABASE_URL` com a conexão interna do banco. A tabela é criada na inicialização. SQLite e PostgreSQL são bancos independentes. A troca de configuração começa com um histórico vazio no Postgres, e uma importação explícita é necessária se você quiser levar o histórico local.
+No Supabase, abra **Connect → Direct → Session pooler** e copie a URI PostgreSQL. Substitua o marcador pela senha do banco e acrescente `?sslmode=require` se a URI ainda estiver sem parâmetros, ou `&sslmode=require` se já houver outros parâmetros. Insira a URI completa como segredo `DATABASE_URL` no formulário do Render. O Render gera `DEVICE_API_KEY` no serviço.
 
-O serviço exige PostgreSQL no Render porque o disco local é efêmero. O Postgres gratuito do Render expira após 30 dias. Para conservar o histórico da pesquisa além desse período, escolha um banco persistente com política de backup. O dashboard e as consultas são públicos quando o serviço web é público. A chave protege os envios.
+A tabela é criada na inicialização. SQLite local e PostgreSQL no Supabase têm históricos independentes. O dashboard e as consultas são públicos quando o serviço web é público. A chave protege os envios.
 
-[Guia de FastAPI no Render](https://render.com/docs/deploy-fastapi) · [Limites do plano gratuito](https://render.com/docs/free)
+[Guia de FastAPI no Render](https://render.com/docs/deploy-fastapi) · [Conexão PostgreSQL no Supabase](https://supabase.com/docs/guides/database/connecting-to-postgres)

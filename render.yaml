@@ -10,14 +10,6 @@ services:
     healthCheckPath: /health
     envVars:
       - key: DATABASE_URL
-        fromDatabase:
-          name: thermosense-ic-v2-db
-          property: connectionString
+        sync: false
       - key: DEVICE_API_KEY
         generateValue: true
-
-databases:
-  - name: thermosense-ic-v2-db
-    plan: free
-    region: virginia
-    ipAllowList: []
